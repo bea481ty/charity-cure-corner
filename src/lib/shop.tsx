@@ -23,15 +23,20 @@ export type Product = {
   representativeImage: boolean;
 };
 
+export function productPhotoDetails(photo: { url: string; representative: boolean } | undefined) {
+  return {
+    image: photo?.url ?? "",
+    representativeImage: photo?.representative ?? false,
+  };
+}
+
 export const CATEGORIES = [...new Set(SUPPLIED_CATALOGUE.map(item => item.category))];
 
 export const PRODUCTS: Product[] = SUPPLIED_CATALOGUE.map((item) => {
-  const photo = PRODUCT_PHOTOS[item.photoKey];
-  if (!photo) throw new Error(`Missing product photo: ${item.photoKey}`);
+  const photoDetails = productPhotoDetails(PRODUCT_PHOTOS[item.photoKey]);
   return {
     ...item,
-    image: photo.url,
-    representativeImage: photo.representative,
+    ...photoDetails,
     note: item.form,
     description: `${item.name}. Confirm the available brand, pack size and suitability with Charity. Follow the supplied label and professional advice.${item.prescriptionRequired ? " Prescription required; use only with a valid prescription and professional guidance." : ""}`,
   };

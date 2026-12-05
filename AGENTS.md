@@ -15,3 +15,4 @@
 - Validate restored cart entries against the active catalogue so removed products cannot remain orderable.
 - Keep supplied catalogue data separate from photo mappings and use ProductImage across cards, details and carts; shared sizing and truthful representative labels prevent inconsistent or misleading product images.
 - Keep catalogue additions in a separate browser-safe data module and derive shop categories from the combined catalogue so new goods are discoverable without changing earlier entries.
+- Product-to-photo mapping must tolerate missing images and use the shared ProductImage placeholder so one absent asset cannot break SSR for the entire shop.

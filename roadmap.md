@@ -1,4 +1,6 @@
 # Pharmacy updates
+- [ ] Prevent missing product-photo mappings from crashing the storefront; keep all 189 products visible.
+- [ ] Verify the repaired homepage at the published address.
 - [ ] Add all 92 November 9 goods with exact prices, forms and requested prescription labels, preserving the original 97.
 - [ ] Add real photos for each new item and verify search, details and cart on phone and desktop.
 - [x] Update WhatsApp and call buttons to the supplied number.

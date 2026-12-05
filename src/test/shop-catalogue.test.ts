@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PHONE_NUMBER, PRODUCTS, validCartLines, whatsappLink } from '@/lib/shop';
+import { PHONE_NUMBER, PRODUCTS, productPhotoDetails, validCartLines, whatsappLink } from '@/lib/shop';
 import suppliedCatalogue from './supplied-catalogue.json';
 import additions from './november-9-catalogue.json';
 
@@ -17,6 +17,11 @@ describe('Shop contact and supplied catalogue', () => {
     expect(PRODUCTS).toHaveLength(189);
     expect(new Set(PRODUCTS.map(p => p.id)).size).toBe(189);
   });
+  it('keeps the full catalogue available when a product photo is unmapped', () => {
+    expect(productPhotoDetails(undefined)).toEqual({ image: '', representativeImage: false });
+    expect(PRODUCTS).toHaveLength(189);
+    expect(PRODUCTS.find(p => p.id === 'losartan-50mg')).toMatchObject({ id: 'losartan-50mg', name: 'Losartan 50mg' });
+  });
   for (const item of additions) {
     it(`preserves the supplied price for ${item.name}`, () => {
       expect(PRODUCTS.find(p => p.id === item.id)?.price).toBe(item.price);
@@ -31,8 +36,8 @@ describe('Shop contact and supplied catalogue', () => {
     expect(validCartLines([{ id: 'removed-product', qty: 2 }, { id: 'paracetamol-500', qty: 1 }]))
       .toEqual([{ id: 'paracetamol-500', qty: 1 }]);
   });
-  it('provides a locally served real photograph for every medicine', () => {
-    expect(PRODUCTS.filter(p => !p.image.startsWith('/__l5e/assets-v1/'))).toEqual([]);
+  it('serves mapped product photographs from local asset storage', () => {
+    expect(PRODUCTS.filter(p => p.image && !p.image.startsWith('/__l5e/assets-v1/'))).toEqual([]);
   });
   it('marks every supplied antibiotic as prescription required', () => {
     expect(PRODUCTS.filter(p => p.category === 'Antibiotics')).toHaveLength(25);
