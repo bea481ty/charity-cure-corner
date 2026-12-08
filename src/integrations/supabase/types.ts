@@ -14,16 +14,168 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      patient_visits: {
+        Row: {
+          amount_paid: number
+          complaint: string
+          created_at: string
+          created_by: string
+          diagnosis: string
+          dosage: string
+          drugs_given: string
+          id: string
+          next_visit_date: string | null
+          patient_id: string
+          visit_date: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_paid?: number
+          complaint?: string
+          created_at?: string
+          created_by: string
+          diagnosis?: string
+          dosage?: string
+          drugs_given?: string
+          id?: string
+          next_visit_date?: string | null
+          patient_id: string
+          visit_date?: string
+        }
+        Update: {
+          amount_paid?: number
+          complaint?: string
+          created_at?: string
+          created_by?: string
+          diagnosis?: string
+          dosage?: string
+          drugs_given?: string
+          id?: string
+          next_visit_date?: string | null
+          patient_id?: string
+          visit_date?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "patient_visits_patient_id_fkey"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "patients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      patients: {
+        Row: {
+          address: string
+          age: number | null
+          allergies: string
+          blood_group: string
+          created_at: string
+          created_by: string
+          full_name: string
+          gender: string
+          id: string
+          medical_history: string
+          phone_number: string
+          updated_at: string
+          updated_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string
+          age?: number | null
+          allergies?: string
+          blood_group?: string
+          created_at?: string
+          created_by: string
+          full_name: string
+          gender?: string
+          id?: string
+          medical_history?: string
+          phone_number?: string
+          updated_at?: string
+          updated_by: string
+        }
+        Update: {
+          address?: string
+          age?: number | null
+          allergies?: string
+          blood_group?: string
+          created_at?: string
+          created_by?: string
+          full_name?: string
+          gender?: string
+          id?: string
+          medical_history?: string
+          phone_number?: string
+          updated_at?: string
+          updated_by?: string
+        }
+        Relationships: []
+      }
+      staff_profiles: {
+        Row: {
+          created_at: string
+          full_name: string
+          job_title: string
+          preferences: NonNullable<Json>
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          full_name?: string
+          job_title?: string
+          preferences?: NonNullable<Json>
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          full_name?: string
+          job_title?: string
+          preferences?: NonNullable<Json>
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "staff" | "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +302,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["staff", "admin"],
+    },
   },
 } as const

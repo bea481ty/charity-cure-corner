@@ -10,3 +10,11 @@
 - [x] Request republishing the pharmacy at its existing address.
 - [x] Verify existing published installation eligibility and offline cold launch.
 - [x] Verify the newly published updates.
+
+# Patient records
+- [ ] Add private staff sign-in with staff profiles; keep public registration closed.
+- [ ] Store patients and visit histories securely with authenticated, owner-scoped access.
+- [ ] Build the staff dashboard, patient search, add/edit/delete, and visit workflows.
+- [ ] Add individual record printing/export and WhatsApp contact.
+- [ ] Hold patient-facing chat until the user chooses the access model; hold first-account provisioning until an email is supplied or the owner creates it later.
+- [ ] Test access controls, patient and visit workflows, printing, and phone/desktop layouts.
