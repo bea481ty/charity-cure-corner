@@ -12,9 +12,10 @@
 - [x] Verify the newly published updates.
 
 # Patient records
-- [ ] Add private staff sign-in with staff profiles; keep public registration closed.
-- [ ] Store patients and visit histories securely with authenticated, owner-scoped access.
+- [x] Enable password sign-in without public staff registration and create staff profiles and security roles.
+- [x] Create private patient and visit tables with staff-only row access.
 - [ ] Build the staff dashboard, patient search, add/edit/delete, and visit workflows.
 - [ ] Add individual record printing/export and WhatsApp contact.
-- [ ] Hold patient-facing chat until the user chooses the access model; hold first-account provisioning until an email is supplied or the owner creates it later.
-- [ ] Test access controls, patient and visit workflows, printing, and phone/desktop layouts.
+- [ ] Add patient accounts and per-patient messaging; choose a safe account-linking method before enabling patient access.
+- [ ] Provision the first staff account after the owner supplies its email or creates it later.
+- [ ] Test access controls, patient and visit workflows, printing, messaging, and phone/desktop layouts.
