@@ -8,6 +8,13 @@
       "when": 1796751216139,
       "tag": "0000_create_private_patient_records",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796896102540,
+      "tag": "0001_create_private_patient_chat",
+      "breakpoints": true
     }
   ]
 }

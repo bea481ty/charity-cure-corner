@@ -16,4 +16,4 @@
 - Keep supplied catalogue data separate from photo mappings and use ProductImage across cards, details and carts; shared sizing and truthful representative labels prevent inconsistent or misleading product images.
 - Keep catalogue additions in a separate browser-safe data module and derive shop categories from the combined catalogue so new goods are discoverable without changing earlier entries.
 - Product-to-photo mapping must tolerate missing images and use the shared ProductImage placeholder so one absent asset cannot break SSR for the entire shop.
-- Keep staff profile details and security roles separate, and protect patient records through authenticated server functions plus row-level policies so identity, permissions and medical data remain isolated.
+- Keep staff profile details separate from security roles; protect clinical records with authenticated staff-only functions and row policies, and isolate patient chat accounts/messages so patients can access only their own conversations.

@@ -16,6 +16,6 @@
 - [x] Create private patient and visit tables with staff-only row access.
 - [ ] Build the staff dashboard, patient search, add/edit/delete, and visit workflows.
 - [ ] Add individual record printing/export and WhatsApp contact.
-- [ ] Add patient accounts and per-patient messaging; choose a safe account-linking method before enabling patient access.
-- [ ] Provision the first staff account after the owner supplies its email or creates it later.
+- [ ] Add patient self-registration and per-account messaging; keep clinical records staff-only.
+- [ ] Provision the first staff account after the owner supplies a valid email address (the answer “Princess” is not an email address).
 - [ ] Test access controls, patient and visit workflows, printing, messaging, and phone/desktop layouts.
